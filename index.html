@@ -229,6 +229,41 @@
   nav button.on{color:var(--sage-d);background:var(--sage-l)}
   nav button.scan{flex:none;width:62px;height:62px;margin:-26px 4px 0;border-radius:50%;background:var(--sage-d);
                   color:#fff;font-size:26px;box-shadow:0 12px 24px rgba(85,120,90,.45);border:4px solid var(--bg)}
+  .albumbar{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+  .smallbtn{border:1.5px solid var(--sage);background:var(--paper);color:var(--sage-d);border-radius:99px;
+            padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer}
+  .smallbtn.on{background:var(--sage-d);color:#fff}
+  .minicard.selected{outline:3px solid var(--gold);transform:translateY(-6px)}
+  .deco{position:absolute;top:-13px;right:-7px;font-size:19px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+  .unlockrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .unlock{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 5px;text-align:center;cursor:pointer}
+  .unlock .ic{font-size:27px}.unlock b{display:block;font-size:11.5px;margin-top:5px;line-height:1.2}
+  .unlock small{color:var(--muted);font-size:10px;line-height:1.25;display:block;margin-top:3px}
+  .unlock.locked{opacity:.58;filter:grayscale(.7)}
+  .greenhouse{margin-top:14px;border-radius:24px;padding:20px;cursor:pointer;color:#41604A;
+    background:linear-gradient(145deg,#DFF0E4,#F7F3DF);border:2px dashed #A9C9A9}
+  .greenhouse h3{font-size:21px}.greenhouse p{font-size:13.5px;line-height:1.5;margin-top:4px}
+  .pointcard{margin-top:16px;background:linear-gradient(140deg,#8A6BB8,#6E559E);color:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+  .pointcard .big{font-family:Georgia,serif;font-size:34px}
+  .pointgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:12.5px}
+  .pointgrid div{background:rgba(255,255,255,.16);border-radius:13px;padding:9px 11px}
+  .bucket{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+  .bucket-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .bucket-head h3{font-size:19px}.bucket-head span{font-size:12.5px;color:var(--sage-d);font-weight:800;white-space:nowrap}
+  .bucket-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bucket-item{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .bucket-item.found{background:var(--sage-l);border-color:var(--sage);color:var(--sage-d)}
+  .addrow{display:flex;gap:9px;margin-top:12px}.addrow input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--paper);
+    border-radius:15px;padding:13px;font-size:14.5px;font-family:inherit;color:var(--ink)}
+  .addrow button{border:none;background:var(--sage-d);color:#fff;border-radius:15px;padding:0 17px;font-weight:800;cursor:pointer}
+  .famprog{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+  .famprog .row{display:flex;justify-content:space-between;font-size:14px}.famprog .row b{font-size:15px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .filters label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-d)}
+  .filters select,.filters input{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;
+    padding:12px;font-size:14px;font-family:inherit;color:var(--ink)}
+  .filters .wide{grid-column:1/-1}
+  .resultcount{font-size:13px;color:var(--muted);margin:2px 0 14px}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
          padding:13px 20px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;
          transition:.35s;z-index:9;white-space:nowrap;box-shadow:var(--shadow)}
@@ -242,23 +277,28 @@
   <section class="screen" id="s-garten">
     <div class="kicker">Mein Garten</div>
     <h1 class="title">Guten Morgen,<br>Constantin 🌿</h1>
-    <p class="sub">Deine Pflanzen stehen in ihren Beeten — wie Bücher im Regal.</p>
+    <p class="sub">Deine Pflanzensammelkarten in süßen Beeten — wie Seiten in einem Sammelalbum. 🌸</p>
 
     <div class="levelcard">
       <div class="ring"><b>7</b></div>
       <div class="grow">
-        <div class="row"><b>Stufe 7 · Gärtner</b><span id="xptext">340 / 500 XP</span></div>
+        <div class="row"><b>Stufe 7 · Sammlerin</b><span id="xptext">340 / 500 XP</span></div>
         <div class="xpbar"><i id="xpfill"></i></div>
-        <div class="row" style="margin-top:6px"><span>Noch 160 XP bis „Botaniker“</span></div>
+        <div class="row" style="margin-top:6px"><span>Punkte sammelst du vor allem beim Beobachten</span></div>
       </div>
-      <div class="streak"><div class="flame">🔥</div><b>12</b><small>Tage Serie</small></div>
+      <div class="streak"><div class="flame">🃏</div><b id="cardcount">9</b><small>Karten</small></div>
     </div>
 
-    <div class="sect"><h2>Heute pflegen</h2><span id="taskcount">1 von 3 erledigt</span></div>
-    <div id="tasks"></div>
-
-    <div class="sect"><h2>Deine Beete</h2><span>14 Karten</span></div>
+    <div class="sect"><h2>Deine Beete</h2><span>Sammelalben</span></div>
+    <div class="albumbar">
+      <button class="smallbtn" id="arrange-btn" onclick="toggleArrange()">✋ Karten anordnen</button>
+      <span class="sub" id="arrange-hint">Jedes Beet ist dein Album — ordne die Karten, wie du magst.</span>
+    </div>
     <div id="beds"></div>
+
+    <div class="sect"><h2>Accessoires</h2><span>durch Sammeln freischalten</span></div>
+    <div class="unlockrow" id="accessories"></div>
+    <div id="greenhouse"></div>
   </section>
 
   <!-- KARTE DETAIL -->
@@ -270,14 +310,14 @@
       <div class="latin" id="detail-latin">Lavandula angustifolia</div>
       <span class="pill" id="detail-rarity">Episch · Lippenblütler</span>
       <div class="stats">
-        <div class="stat"><div class="ic">💧</div><b>1× / Woche</b><small>Gießen</small></div>
-        <div class="stat"><div class="ic">☀️</div><b>Vollsonne</b><small>Standort</small></div>
-        <div class="stat"><div class="ic">🌸</div><b>Juni–Aug.</b><small>Blüte</small></div>
+        <div class="stat"><div class="ic">🌿</div><b id="detail-form">Halbstrauch</b><small>Wuchsform</small></div>
+        <div class="stat"><div class="ic">🌸</div><b id="detail-bloom">Juni–Aug.</b><small>Blütezeit</small></div>
+        <div class="stat"><div class="ic">✨</div><b id="detail-trait">Duftend</b><small>Eigenschaft</small></div>
       </div>
-      <div class="care">🪴 <b>Pflege-Tipp:</b> Nach der Blüte um ein Drittel zurückschneiden — so bleibt der Lavendel kompakt und blüht nächstes Jahr noch voller.</div>
+      <div class="care">🃏 <b>Sammelkarte:</b> <span id="detail-note">Eine Karte für dein Beet-Album — in der Sammlung findest du ihre ganze Familie.</span></div>
     </div>
-    <button class="btn" onclick="toast('💧 Gegossen! +10 XP')">Heute gegossen ✓</button>
-    <button class="btn ghost" onclick="go('sammlung')">Familie ansehen: Lippenblütler 3 von 6</button>
+    <button class="btn" onclick="go('garten');if(!arrangeMode)toggleArrange()">✋ Im Beet anordnen</button>
+    <button class="btn ghost" id="detail-family-btn" onclick="filterFamily()">Familie in der Sammlung ansehen</button>
   </section>
 
   <!-- BEOBACHTEN (getrennt von Garten/Sammlung) -->
@@ -298,6 +338,33 @@
       <div><b>Selten in deiner Gegend!</b>
       <p>Die Kornblume wurde in den letzten 30 Tagen nur 2-mal im Umkreis von 5 km gemeldet. Wer sie findet, hilft der Forschung.</p></div>
     </div>
+
+    <div class="pointcard">
+      <div class="kicker" style="color:#E4D8F5">Haupt-Punktequelle</div>
+      <div class="big"><span id="points">1.240</span> Punkte</div>
+      <p style="font-size:13.5px;opacity:.92">Hier sammelst du die meisten Punkte — durch Entdecken und Kennenlernen.</p>
+      <div class="pointgrid">
+        <div>🏅 Erstbeobachtung<br><b>+80 Punkte</b></div>
+        <div>🔭 Beobachtung<br><b>+30 Punkte</b></div>
+        <div>🧺 Bucket-Ziel gefunden<br><b>+100 Punkte</b></div>
+        <div>🌿 Familie vervollständigt<br><b>+250 Punkte</b></div>
+      </div>
+    </div>
+
+    <div class="sect"><h2>Meine Bucket-Listen</h2><span>gesuchte Pflanzen</span></div>
+    <p class="sub" style="margin:-4px 0 12px">Stelle Listen mit Pflanzen zusammen, die du in nächster Zeit suchen möchtest.</p>
+    <div id="buckets"></div>
+    <div class="addrow">
+      <input id="bucket-name" placeholder="Neue Liste, z. B. Sommerwiese" aria-label="Name der neuen Bucket-Liste">
+      <button onclick="addBucket()">＋ Liste</button>
+    </div>
+
+    <div class="sect"><h2>Familien beobachtet</h2><span>Fortschritt</span></div>
+    <div id="family-progress"></div>
+
+    <div class="sect"><h2>Saison-Aufgaben</h2><span>Frühling · Mai</span></div>
+    <p class="sub" style="margin:-4px 0 12px">Monatliche Aufgaben nur zum Sammeln und Kennenlernen von Pflanzen.</p>
+    <div id="season-tasks"></div>
 
     <div class="sect"><h2>Meine Life List</h2><span id="lifecount"></span></div>
     <p class="sub" style="margin:-4px 0 12px">Alle Arten, die du draußen selbst bestätigt hast.</p>
@@ -343,8 +410,19 @@
   <section class="screen" id="s-sammlung">
     <div class="kicker">Sammelalbum</div>
     <h1 class="title">Sammlung</h1>
-    <p class="sub">Sortiert nach Pflanzenfamilien — vervollständige jedes Beet.</p>
-    <div style="height:22px"></div>
+    <p class="sub">Alle Karten an einem Ort — ordne und filtere, wie es für dich sinnvoll ist. Im Garten arrangierst du selbst.</p>
+    <div style="height:20px"></div>
+    <div class="filters">
+      <label class="wide">Suche<input id="filter-search" placeholder="Pflanzenname suchen …" oninput="renderFams()"></label>
+      <label>Familie<select id="filter-family" onchange="renderFams()"><option value="">Alle Familien</option></select></label>
+      <label>Wuchsform<select id="filter-form" onchange="renderFams()"><option value="">Alle Formen</option></select></label>
+      <label>Eigenschaft<select id="filter-trait" onchange="renderFams()"><option value="">Alle Eigenschaften</option></select></label>
+      <label>Sortieren<select id="filter-sort" onchange="renderFams()">
+        <option value="family">Nach Familie</option><option value="name">Name A–Z</option>
+        <option value="rarity">Seltenheit</option><option value="newest">Neueste zuerst</option>
+      </select></label>
+    </div>
+    <p class="resultcount" id="collection-count"></p>
     <div id="fams"></div>
   </section>
 
@@ -352,7 +430,7 @@
   <section class="screen" id="s-fortschritt">
     <div class="kicker">Fortschritt</div>
     <h1 class="title">Deine Erfolge</h1>
-    <p class="sub">Stufe 7 · Gärtner — weiter so!</p>
+    <p class="sub">Stufe 7 · Sammlerin — weiter sammeln und entdecken!</p>
     <div class="levelcard">
       <div class="ring"><b>7</b></div>
       <div class="grow">
@@ -360,13 +438,13 @@
         <div class="xpbar"><i></i></div>
         <div class="row" style="margin-top:6px"><span>Nächste Stufe: Botaniker 🌱</span></div>
       </div>
-      <div class="streak"><div class="flame">🔥</div><b>12</b><small>Tage Serie</small></div>
+      <div class="streak"><div class="flame">🔭</div><b>5</b><small>Arten beobachtet</small></div>
     </div>
     <div class="sect"><h2>Zahlen</h2></div>
     <div class="numrow">
-      <div class="num"><b>14</b><small>Karten gesammelt</small></div>
+      <div class="num"><b>9</b><small>Karten gesammelt</small></div>
       <div class="num"><b>4</b><small>Familien begonnen</small></div>
-      <div class="num"><b>86</b><small>Pflege-Aufgaben</small></div>
+      <div class="num"><b>1.240</b><small>Beobachtungspunkte</small></div>
     </div>
     <div class="sect"><h2>Abzeichen</h2><span>5 von 9</span></div>
     <div class="badges" id="badges"></div>
@@ -430,10 +508,24 @@ const P = {
   frauenschuh:{n:"Frauenschuh",l:"Cypripedium calceolus",  f:"Orchideen",     r:"legendaer", a:flower("#F2C14E","#B85C3E","#6E9A6B","bell")},
 };
 const RAR = {gewoehnlich:"Gewöhnlich", selten:"Selten", episch:"Episch", legendaer:"Legendär"};
-const BEDS = [
-  {f:"Rosengewächse", cards:["rose","apfel","erdbeere"], slots:1, note:"3 von 8 gesammelt"},
-  {f:"Korbblütler",   cards:["sonne","gaense","loewen"], slots:1, note:"3 von 10 gesammelt"},
-  {f:"Lippenblütler", cards:["lavendel","salbei","minze"],slots:1, note:"3 von 6 gesammelt"},
+const META={
+  rose:["Strauch","Bienenfreundlich","Juni–Juli"], apfel:["Baum","Essbar","April–Mai"],
+  erdbeere:["Staude","Essbar","Mai–Juni"], sonne:["Einjährig","Bienenfreundlich","Juli–Sept."],
+  gaense:["Staude","Essbar","fast ganzjährig"], loewen:["Staude","Essbar","April–Juni"],
+  lavendel:["Halbstrauch","Duftend","Juni–Aug."], salbei:["Halbstrauch","Duftend","Mai–Juli"],
+  minze:["Staude","Duftend","Juli–Sept."], orchidee:["Staude","Zimmerpflanze","mehrmals im Jahr"],
+  kornblume:["Einjährig","Selten hier","Juni–Sept."], wegwarte:["Staude","Bienenfreundlich","Juli–Sept."],
+  flocken:["Staude","Bienenfreundlich","Juni–Sept."], mohn:["Einjährig","Bienenfreundlich","Mai–Juli"],
+  margerite:["Staude","Bienenfreundlich","Mai–Okt."], schluessel:["Staude","Geschützt","April–Mai"],
+  kuechenschelle:["Staude","Geschützt","April–Mai"], arnika:["Staude","Geschützt","Juni–Aug."],
+  frauenschuh:["Staude","Geschützt","Mai–Juni"]
+};
+Object.entries(META).forEach(([id,m])=>{P[id].form=m[0];P[id].trait=m[1];P[id].bloom=m[2];});
+const COLLECTED=new Set(["rose","apfel","erdbeere","sonne","gaense","loewen","lavendel","salbei","minze"]);
+let BEDS = [
+  {f:"Rosengewächse", cards:["rose","apfel","erdbeere"], slots:1, note:"3 von 8 gesammelt", deco:"🦋"},
+  {f:"Korbblütler",   cards:["sonne","gaense","loewen"], slots:1, note:"3 von 10 gesammelt", deco:"🐝"},
+  {f:"Lippenblütler", cards:["lavendel","salbei","minze"],slots:1, note:"3 von 6 gesammelt", deco:"🪨"},
 ];
 let orchidPlaced=false;
 
@@ -442,63 +534,127 @@ function minicard(id, extra=""){
   return `<div class="minicard ${p.r} ${extra}" onclick="openCard('${id}')">
     ${p.a}<div class="n">${p.n}</div><div class="r">${RAR[p.r]}</div></div>`;
 }
+let arrangeMode=false, selectedCard=null;
+function bedCard(id,bedIdx,cardIdx){
+  const p=P[id], sel=selectedCard&&selectedCard.bed===bedIdx&&selectedCard.idx===cardIdx;
+  return `<div class="minicard ${p.r} ${id==="orchidee"?"new":""} ${sel?"selected":""}" onclick="bedCardTap('${id}',${bedIdx},${cardIdx})">
+    ${p.a}<div class="n">${p.n}</div><div class="r">${RAR[p.r]}</div></div>`;
+}
 function renderBeds(){
   const beds=[...BEDS];
-  if(orchidPlaced) beds.push({f:"Orchideen",cards:["orchidee"],slots:2,note:"1 von 5 gesammelt · neu!"});
-  document.getElementById("beds").innerHTML = beds.map(b=>`
+  if(orchidPlaced) beds.push({f:"Orchideen-Gewächshaus",cards:["orchidee"],slots:2,note:"1 von 5 gesammelt · neu!",deco:"🏡"});
+  document.getElementById("cardcount").textContent=COLLECTED.size+(orchidPlaced?1:0);
+  document.getElementById("beds").innerHTML = beds.map((b,bi)=>`
     <div class="bed">
-      <div class="bed-head"><h3>${b.f}</h3><small>${b.note}</small></div>
-      <div class="shelf">${b.cards.map(id=>minicard(id, id==="orchidee"?"new":"")).join("")}
+      <div class="bed-head"><h3>${b.deco||"🌸"} ${b.f}</h3><small>${b.note}</small></div>
+      <div class="shelf">${b.cards.map((id,ci)=>bedCard(id,bi,ci)).join("")}
         ${'<div class="slot" onclick="go(\'scan\')">+</div>'.repeat(b.slots)}</div>
       <div class="plank"></div>
-    </div>`).join("");
+    </div>`).join("") + `
+    <div class="greenhouse" onclick="toast('🔒 Schmetterlingsbeet ab 20 Karten freischalten')">
+      <h3>🔒 Schmetterlingsbeet</h3>
+      <p>Ein neues Beet-Album wartet: Sammle 20 Karten, dann schaltest du es frei — später sogar ein eigenes Gewächshaus für seltene Schätze. 🦋</p>
+    </div>`;
+  renderAccessories();
 }
-const TASKS=[
-  {t:"Lavendel gießen", xp:"+10 XP", done:true},
-  {t:"Sonnenblume drehen (Licht)", xp:"+10 XP", done:false},
-  {t:"Eine neue Pflanze scannen", xp:"+50 XP", done:false},
+function toggleArrange(){
+  arrangeMode=!arrangeMode; selectedCard=null;
+  document.getElementById("arrange-btn").classList.toggle("on",arrangeMode);
+  document.getElementById("arrange-btn").textContent=arrangeMode?"✓ Fertig anordnen":"✋ Karten anordnen";
+  document.getElementById("arrange-hint").textContent=arrangeMode
+    ?"Tippe zwei Karten an, um ihre Plätze zu tauschen.":"Jedes Beet ist dein Album — ordne die Karten, wie du magst.";
+  renderBeds();
+}
+function bedCardTap(id,bedIdx,cardIdx){
+  if(!arrangeMode){ openCard(id); return; }
+  if(!selectedCard){ selectedCard={bed:bedIdx,idx:cardIdx}; renderBeds(); toast("Karte gewählt — jetzt Zielplatz antippen"); return; }
+  if(selectedCard.bed===bedIdx&&selectedCard.idx===cardIdx){ selectedCard=null; renderBeds(); return; }
+  const beds=BEDS;
+  if(selectedCard.bed<beds.length&&bedIdx<beds.length){
+    const a=beds[selectedCard.bed].cards, b=beds[bedIdx].cards;
+    [a[selectedCard.idx],b[cardIdx]]=[b[cardIdx],a[selectedCard.idx]];
+    toast("✨ Karten neu angeordnet");
+  } else toast("Diese Karte bleibt in ihrem Gewächshaus 🏡");
+  selectedCard=null; renderBeds();
+}
+const ACCESSORIES=[
+  ["🪨","Kieselstein","freigeschaltet",true],["🍄","Pilz-Deko","freigeschaltet",true],
+  ["🏮","Laterne","ab 15 Karten",false],["🧚","Gartenfee","ab 25 Karten",false]
 ];
-function renderTasks(){
-  document.getElementById("tasks").innerHTML=TASKS.map((t,i)=>`
-    <div class="task ${t.done?"done":""}" onclick="toggleTask(${i})">
-      <div class="box">${t.done?"✓":""}</div><div class="t">${t.t}</div><div class="xp">${t.xp}</div>
-    </div>`).join("");
-  const d=TASKS.filter(t=>t.done).length;
-  document.getElementById("taskcount").textContent=`${d} von ${TASKS.length} erledigt`;
+function renderAccessories(){
+  document.getElementById("accessories").innerHTML=ACCESSORIES.map(a=>`
+    <div class="unlock ${a[3]?"":"locked"}" onclick="toast('${a[3]?"✨ "+a[1]+" steht in deinem Beet":"🔒 "+a[1]+" "+a[2]+" freischalten"}')">
+      <div class="ic">${a[3]?a[0]:"🔒"}</div><b>${a[1]}</b><small>${a[2]}</small></div>`).join("");
+  document.getElementById("greenhouse").innerHTML=`
+    <div class="greenhouse" onclick="toast('🔒 Gewächshaus: Orchideen-Familie vervollständigen')">
+      <h3>🏡 Gewächshaus</h3>
+      <p>Der süßeste Sammelort von allen: Vervollständige die Orchideen-Familie und stelle deine legendären Karten hier aus.</p>
+    </div>`;
 }
-let xp=340;
-function toggleTask(i){
-  TASKS[i].done=!TASKS[i].done;
-  xp+=TASKS[i].done?10:-10;
-  document.getElementById("xptext").textContent=`${xp} / 500 XP`;
-  document.getElementById("xpfill").style.width=(xp/5)+"%";
-  renderTasks();
-  if(TASKS[i].done) toast("✅ Aufgabe erledigt · +10 XP");
-}
+let xp=340, points=1240;
 const FAMS=[
   {f:"Rosengewächse", have:["rose","apfel","erdbeere"], total:8},
   {f:"Korbblütler",   have:["sonne","gaense","loewen"], total:10},
   {f:"Lippenblütler", have:["lavendel","salbei","minze"], total:6},
   {f:"Orchideen",     have:[], total:5},
 ];
+function collectedIds(){ return [...COLLECTED, ...(orchidPlaced?["orchidee"]:[])]; }
+function fillFilterOptions(){
+  const fill=(id,vals)=>{const el=document.getElementById(id);
+    if(el&&el.options.length===1) vals.forEach(v=>el.add(new Option(v,v)));};
+  fill("filter-family",[...new Set(Object.values(P).map(p=>p.f))].sort());
+  fill("filter-form",[...new Set(Object.values(P).map(p=>p.form))].sort());
+  fill("filter-trait",[...new Set(Object.values(P).map(p=>p.trait))].sort());
+}
 function renderFams(){
-  document.getElementById("fams").innerHTML=FAMS.map(f=>{
-    const have = f.f==="Orchideen" && orchidPlaced ? ["orchidee"] : f.have;
-    const locked = Math.min(4-have.length, f.total-have.length);
-    return `<div class="fam">
-      <div class="fam-head"><h3>${f.f}</h3><small>${have.length} von ${f.total}</small></div>
-      <div class="fam-bar"><i style="width:${have.length/f.total*100}%"></i></div>
-      <div class="grid">${have.map(id=>minicard(id)).join("")}
-        ${Array.from({length:locked},()=>`<div class="minicard locked">${flower("#CFC8B4","#B8B09A","#CFC8B4")}
-          <div class="n">???</div><div class="r">Noch finden</div></div>`).join("")}
-      </div></div>`;
-  }).join("");
+  fillFilterOptions();
+  const q=(document.getElementById("filter-search")?.value||"").toLowerCase();
+  const fam=document.getElementById("filter-family")?.value||"";
+  const form=document.getElementById("filter-form")?.value||"";
+  const trait=document.getElementById("filter-trait")?.value||"";
+  const sort=document.getElementById("filter-sort")?.value||"family";
+  const have=new Set(collectedIds());
+  let ids=Object.keys(P).filter(id=>{
+    const p=P[id];
+    return (!q||p.n.toLowerCase().includes(q)||p.l.toLowerCase().includes(q))
+      &&(!fam||p.f===fam)&&(!form||p.form===form)&&(!trait||p.trait===trait);
+  });
+  const rarOrder={legendaer:0,episch:1,selten:2,gewoehnlich:3};
+  ids.sort((a,b)=> sort==="name"?P[a].n.localeCompare(P[b].n,"de")
+    : sort==="rarity"?rarOrder[P[a].r]-rarOrder[P[b].r]||P[a].n.localeCompare(P[b].n,"de")
+    : sort==="newest"?(have.has(b)-have.has(a))||collectedIds().indexOf(b)-collectedIds().indexOf(a)
+    : P[a].f.localeCompare(P[b].f,"de")||P[a].n.localeCompare(P[b].n,"de"));
+  document.getElementById("collection-count").textContent=
+    `${ids.filter(id=>have.has(id)).length} gesammelt · ${ids.length} Karten angezeigt`;
+  const card=id=> have.has(id)?minicard(id)
+    :`<div class="minicard locked" onclick="toast('🔍 Diese Karte wartet noch draußen auf dich')">${flower("#CFC8B4","#B8B09A","#CFC8B4")}
+       <div class="n">???</div><div class="r">${P[id].form}</div></div>`;
+  if(sort==="family"&&!q){
+    const groups=[...new Set(ids.map(id=>P[id].f))].sort((a,b)=>ids.filter(id=>P[id].f===b&&have.has(id)).length-ids.filter(id=>P[id].f===a&&have.has(id)).length);
+    document.getElementById("fams").innerHTML=groups.map(f=>{
+      const g=ids.filter(id=>P[id].f===f), total=FAMS.find(x=>x.f===f)?.total||g.length;
+      const got=g.filter(id=>have.has(id)).length;
+      return `<div class="fam"><div class="fam-head"><h3>${f}</h3><small>${got} von ${total} gesammelt</small></div>
+        <div class="fam-bar"><i style="width:${got/total*100}%"></i></div>
+        <div class="grid">${g.map(card).join("")}</div></div>`;
+    }).join("")||'<p class="sub">Keine Karten für diese Filter gefunden.</p>';
+  } else {
+    document.getElementById("fams").innerHTML=
+      `<div class="grid">${ids.map(card).join("")}</div>`||'<p class="sub">Keine Karten gefunden.</p>';
+    if(!ids.length) document.getElementById("fams").innerHTML='<p class="sub">Keine Karten für diese Filter gefunden.</p>';
+  }
+}
+let detailFamily="";
+function filterFamily(){
+  go("sammlung");
+  const el=document.getElementById("filter-family");
+  if(el){ el.value=detailFamily; renderFams(); }
 }
 const BADGES=[
   ["🌱","Erster Spross","1. Pflanze gescannt",true],
   ["🌹","Rosenfreund","3 Rosengewächse",true],
-  ["🔥","12 Tage Serie","Täglich gepflegt",true],
-  ["💧","Gieß-Meister","50× gegossen",true],
+  ["🧺","Bucket-Start","Erste Bucket-Liste erstellt",true],
+  ["🔭","Entdeckerin","5 Arten beobachtet",true],
   ["🦋","Schmetterlings-Garten","5 Blütenarten",true],
   ["👑","Orchideen-Jäger","Legendäre Karte",false],
   ["📚","Familien-Profi","1 Familie komplett",false],
@@ -515,6 +671,11 @@ function openCard(id){
   document.getElementById("detail-name").textContent=p.n;
   document.getElementById("detail-latin").textContent=p.l;
   document.getElementById("detail-rarity").textContent=`${RAR[p.r]} · ${p.f}`;
+  document.getElementById("detail-form").textContent=p.form;
+  document.getElementById("detail-bloom").textContent=p.bloom;
+  document.getElementById("detail-trait").textContent=p.trait;
+  detailFamily=p.f;
+  document.getElementById("detail-family-btn").textContent=`Familie ansehen: ${p.f}`;
   go("karte");
 }
 function placeCard(){
@@ -604,6 +765,70 @@ function lifeList(){
   [...OBS].reverse().forEach(o=>{ if(!seen.has(o.id)) seen.set(o.id,o); });
   return [...seen.values()];
 }
+let BUCKETS=[
+  {name:"🌷 Frühlingserwachen", items:["schluessel","kuechenschelle","margerite"]},
+  {name:"✨ Seltene Funde", items:["kornblume","frauenschuh","arnika"]},
+  {name:"💛 Meine Wunschliste", items:["orchidee"]}
+];
+const BUCKET_POOL=["kornblume","margerite","mohn","arnika","kuechenschelle","frauenschuh","wegwarte","flocken"];
+function bucketFound(id){ return OBS.some(o=>o.id===id)||collectedIds().includes(id); }
+function renderBuckets(){
+  document.getElementById("buckets").innerHTML=BUCKETS.map((b,bi)=>{
+    const found=b.items.filter(bucketFound).length;
+    const pct=b.items.length?Math.round(found/b.items.length*100):0;
+    return `<div class="bucket">
+      <div class="bucket-head"><h3>${b.name}</h3><span>${found} von ${b.items.length} gefunden · ${pct} %</span></div>
+      <div class="fam-bar"><i style="width:${pct}%"></i></div>
+      <div class="bucket-items">
+        ${b.items.map(id=>`<button class="bucket-item ${bucketFound(id)?"found":""}" onclick="openProfile('${id}','beobachten')">
+          ${bucketFound(id)?"✓":"○"} ${P[id].n}</button>`).join("")||'<span class="sub">Noch leer — füge eine Zielart hinzu.</span>'}
+        <button class="bucket-item" onclick="addBucketItem(${bi})">＋ Zielart</button>
+      </div></div>`;
+  }).join("");
+}
+function addBucket(){
+  const input=document.getElementById("bucket-name"), name=input.value.trim();
+  if(!name){ toast("Gib deiner Liste zuerst einen Namen 🌸"); return; }
+  BUCKETS.push({name:"🧺 "+name, items:[]}); input.value="";
+  renderBuckets(); toast("🧺 Bucket-Liste erstellt · +20 Punkte");
+}
+function addBucketItem(bi){
+  const next=BUCKET_POOL.find(id=>!BUCKETS[bi].items.includes(id));
+  if(!next){ toast("Alle Vorschläge sind schon auf dieser Liste"); return; }
+  BUCKETS[bi].items.push(next); renderBuckets();
+  toast(`🧺 ${P[next].n} auf die Bucket-Liste gesetzt`);
+}
+const FAMILY_TOTALS={"Korbblütler":10,"Rosengewächse":8,"Lippenblütler":6,"Orchideen":5,"Mohngewächse":4,"Primelgewächse":4,"Hahnenfußgewächse":6};
+function renderFamilyProgress(){
+  const seen={};
+  lifeList().forEach(o=>{seen[P[o.id].f]=(seen[P[o.id].f]||0)+1;});
+  document.getElementById("family-progress").innerHTML=Object.entries(FAMILY_TOTALS).map(([f,total])=>{
+    const got=seen[f]||0, pct=Math.round(got/total*100);
+    return `<div class="famprog"><div class="row"><b>${f}</b><span>${got} von ${total} Arten · <b>${pct} %</b></span></div>
+      <div class="fam-bar" style="margin-bottom:2px"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+}
+let SEASON=[
+  {t:"3 Korbblütler beobachten", sub:"2 von 3 geschafft", xp:"+150 Punkte", done:false},
+  {t:"Eine Bucket-Liste vervollständigen", sub:"Frühlingserwachen: noch 2 Arten", xp:"+100 Punkte", done:false},
+  {t:"Eine seltene Art kennenlernen", sub:"Steckbrief der Kornblume lesen", xp:"+40 Punkte", done:false},
+  {t:"5 neue Karten sammeln", sub:"Saison-Ziel bis Ende Mai", xp:"+300 Punkte", done:false}
+];
+function renderSeason(){
+  document.getElementById("season-tasks").innerHTML=SEASON.map((t,i)=>`
+    <div class="task ${t.done?"done":""}" onclick="claimSeason(${i})">
+      <div class="box">${t.done?"✓":""}</div>
+      <div class="t">${t.t}<br><small style="color:var(--muted)">${t.sub}</small></div>
+      <div class="xp">${t.xp}</div></div>`).join("");
+}
+function claimSeason(i){
+  if(SEASON[i].done) return;
+  SEASON[i].done=true;
+  const gain=parseInt(SEASON[i].xp.replace(/[^0-9]/g,""),10)||0;
+  points+=gain;
+  document.getElementById("points").textContent=points.toLocaleString("de-AT");
+  renderSeason(); toast(`🌸 Saison-Aufgabe geschafft · +${gain} Punkte`);
+}
 function renderObserve(){
   const life=lifeList();
   document.getElementById("lifecount").textContent=`${life.length} Arten`;
@@ -628,7 +853,7 @@ function renderObserve(){
         <div class="meta">${t.info}</div>
         <div class="prob"><i style="width:${t.pct}%"></i></div></div>
       <div class="pct">${t.pct} %<small>wahrscheinlich</small></div></div>`).join("");
-  renderMap();
+  renderMap(); renderBuckets(); renderFamilyProgress(); renderSeason();
 }
 function renderMap(){
   const pins=OBS.map(o=>`
@@ -750,8 +975,12 @@ function saveObservation(){
   const isFirst=!OBS.some(o=>o.id===flow.pick);
   OBS.unshift({id:flow.pick, ort:flow.ort.replace("📍 Aktueller Standort (GPS)","Aktueller Standort"),
     datum:datumTxt, notiz:flow.notiz, x:150+Math.round(Math.random()*90), y:120+Math.round(Math.random()*50)});
+  const inBucket=BUCKETS.some(b=>b.items.includes(flow.pick));
+  points+=isFirst?80:30; if(inBucket) points+=100;
   renderObserve(); go("beobachten");
-  toast(isFirst?`🏅 ${P[flow.pick].n} neu auf deiner Life List! +80 XP`:`✓ Beobachtung gespeichert · +30 XP`);
+  document.getElementById("points").textContent=points.toLocaleString("de-AT");
+  toast(isFirst?`🏅 ${P[flow.pick].n} neu auf deiner Life List! +${80+(inBucket?100:0)} Punkte`
+               :`✓ Beobachtung gespeichert · +${30+(inBucket?100:0)} Punkte`);
 }
 
 /* ---------- Scannen: geführte Fotos Blüte → Blatt ---------- */
@@ -802,7 +1031,7 @@ function renderScan(){
             <div class="meta" style="font-size:12.5px;color:var(--muted)"><i>${P[id].l}</i> · ${P[id].f}</div>
             <div class="prob"><i style="width:${conf}%"></i></div></div>
           <div class="conf">${conf} %<small>Sicherheit</small></div></div>`).join("")}
-      <div class="warn">✦ <b>Legendäre Karte!</b> Die Orchidee haben nur 4 % der Gärtner — im Steckbrief kannst du sie in deinen Garten stellen.</div>
+      <div class="warn">✦ <b>Legendäre Karte!</b> Die Orchidee ist eine selten gesammelte Karte — im Steckbrief kannst du sie in deinen Garten stellen.</div>
       <button class="btn ghost" onclick="scanStep=0;renderScan()">↺ Neue Bestimmung</button>`;
   }
 }
@@ -832,7 +1061,7 @@ function toast(msg){
   t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 }
-renderBeds(); renderTasks(); renderFams(); renderBadges(); renderObserve(); renderScan();
+renderBeds(); renderFams(); renderBadges(); renderObserve(); renderScan();
 const start=(location.hash||"#garten").slice(1);
 const flowMatch=start.match(/^flow-(\d)$/), scanMatch=start.match(/^scan-(\d)$/);
 if(flowMatch){ startFlow(); flow.step=Math.min(5,+flowMatch[1]); flow.photo=flow.step>0; renderFlow(); }
