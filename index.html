@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blatt &amp; Beet — Pflanzen sammeln</title>
+<style>
+  :root{
+    --bg:#FAF6EE; --paper:#FFFDF8; --ink:#33402F; --muted:#8A927F;
+    --sage:#7FA37A; --sage-d:#55785A; --sage-l:#E4EDDC;
+    --terra:#D98E6A; --gold:#D9A94A; --line:#E9E1D2;
+    --rare:#7FA8C9; --epic:#A98BC9; --legend:#D9A94A;
+    --shadow:0 10px 28px rgba(84,96,64,.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:#EDE6D6;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+       display:flex;justify-content:center;min-height:100dvh}
+  .phone{width:min(430px,100vw);background:var(--bg);min-height:100dvh;position:relative;
+         display:flex;flex-direction:column;box-shadow:0 0 60px rgba(90,80,50,.25)}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  .screen{display:none;flex:1;overflow-y:auto;padding:26px 22px 110px}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-d);font-weight:700}
+  .title{font-size:32px;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:14px}
+
+  /* Kopf / Level */
+  .levelcard{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:22px;
+             padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
+  .ring{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
+        background:conic-gradient(var(--sage) 0 68%, var(--sage-l) 68% 100%)}
+  .ring b{width:48px;height:48px;background:var(--paper);border-radius:50%;display:grid;place-items:center;
+          font-family:Georgia,serif;font-size:19px;color:var(--sage-d)}
+  .levelcard .grow{flex:1}
+  .levelcard .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .levelcard .row b{color:var(--ink);font-size:15px}
+  .xpbar{height:8px;background:var(--sage-l);border-radius:99px;margin-top:8px;overflow:hidden}
+  .xpbar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--sage),var(--sage-d));border-radius:99px;transition:width .6s ease}
+  .streak{text-align:center;flex:none}
+  .streak .flame{font-size:22px}
+  .streak small{display:block;color:var(--muted);font-size:11px}
+
+  /* Tagesaufgaben */
+  .sect{margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+  .sect h2{font-size:21px}
+  .sect span{font-size:13px;color:var(--sage-d);font-weight:600}
+  .task{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+        display:flex;align-items:center;gap:13px;margin-bottom:10px;cursor:pointer;transition:.2s}
+  .task .box{width:26px;height:26px;border-radius:9px;border:2px solid var(--sage);flex:none;
+             display:grid;place-items:center;color:#fff;font-size:15px;transition:.2s}
+  .task.done .box{background:var(--sage)}
+  .task.done .t{text-decoration:line-through;color:var(--muted)}
+  .task .t{flex:1;font-size:15px}
+  .task .xp{font-size:12px;font-weight:700;color:var(--gold);background:#FAF0D7;padding:4px 9px;border-radius:99px}
+
+  /* Garten-Beete wie Regale */
+  .bed{margin-bottom:30px}
+  .bed-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .bed-head h3{font-size:18px}
+  .bed-head small{color:var(--muted);font-size:12.5px}
+  .shelf{display:flex;gap:12px;align-items:flex-end;padding:14px 14px 0;border-radius:18px 18px 0 0;
+         background:linear-gradient(180deg,#F3EDDD,#EFE6D2)}
+  .plank{height:12px;border-radius:4px;background:linear-gradient(180deg,#C8A87E,#B08D5F);
+         box-shadow:0 6px 10px rgba(120,90,50,.25)}
+  .minicard{width:74px;flex:none;background:var(--paper);border:2px solid var(--line);border-radius:12px 12px 6px 6px;
+            padding:8px 4px 7px;text-align:center;cursor:pointer;transition:transform .2s;position:relative}
+  .minicard:hover{transform:translateY(-5px)}
+  .minicard svg{width:52px;height:64px}
+  .minicard .n{font-size:10.5px;overflow-wrap:anywhere;font-weight:700;line-height:1.15;margin-top:2px}
+  .minicard .r{font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .minicard.selten{border-color:var(--rare)}
+  .minicard.episch{border-color:var(--epic)}
+  .minicard.legendaer{border-color:var(--legend);box-shadow:0 0 0 2px #F3E3BC,0 8px 18px rgba(217,169,74,.35)}
+  .minicard.new{animation:pop .7s ease}
+  @keyframes pop{0%{transform:translateY(14px) scale(.8);opacity:0}60%{transform:translateY(-6px) scale(1.06)}100%{transform:none}}
+  .slot{width:74px;height:118px;flex:none;border:2px dashed #D8CDB2;border-radius:12px 12px 6px 6px;
+        display:grid;place-items:center;color:#C4B892;font-size:24px;background:rgba(255,253,248,.5)}
+
+  /* Detail-Karte */
+  .bigcard{background:var(--paper);border:2px solid var(--epic);border-radius:28px;padding:26px 22px 22px;
+           text-align:center;box-shadow:var(--shadow);margin-top:18px;position:relative;overflow:hidden}
+  .bigcard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#F1EAF9,transparent 65%)}
+  .bigcard>*{position:relative}
+  .bigcard svg{width:170px;height:210px}
+  .bigcard h2{font-size:29px;margin-top:6px}
+  .latin{font-style:italic;color:var(--muted);font-family:Georgia,serif}
+  .pill{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+        padding:6px 14px;border-radius:99px;background:#F1EAF9;color:#7A5FA8}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+  .stat{background:var(--bg);border-radius:16px;padding:12px 6px}
+  .stat .ic{font-size:19px}
+  .stat b{display:block;font-size:14px;margin-top:3px}
+  .stat small{color:var(--muted);font-size:11px}
+  .care{margin-top:16px;text-align:left;background:var(--sage-l);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
+  .btn{display:block;width:100%;margin-top:16px;background:var(--sage-d);color:#fff;border:none;border-radius:18px;
+       padding:17px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px rgba(85,120,90,.35)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:var(--paper);color:var(--sage-d);border:1.5px solid var(--sage);box-shadow:none}
+  .back{background:none;border:none;font-size:15px;color:var(--sage-d);font-weight:700;cursor:pointer;padding:0}
+
+  /* Scannen */
+  .viewfinder{margin-top:22px;height:380px;border-radius:28px;position:relative;overflow:hidden;
+              background:linear-gradient(180deg,#DCE9D2,#B9D2A8 55%,#8FB27E);box-shadow:var(--shadow)}
+  .viewfinder .plant{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%)}
+  .viewfinder .plant svg{width:190px;height:240px;filter:drop-shadow(0 14px 18px rgba(60,90,50,.35))}
+  .corner{position:absolute;width:42px;height:42px;border:4px solid #fff;border-radius:6px;opacity:.95}
+  .c1{top:18px;left:18px;border-right:none;border-bottom:none}
+  .c2{top:18px;right:18px;border-left:none;border-bottom:none}
+  .c3{bottom:18px;left:18px;border-right:none;border-top:none}
+  .c4{bottom:18px;right:18px;border-left:none;border-top:none}
+  .scanline{position:absolute;left:8%;right:8%;height:3px;border-radius:99px;background:#fff;
+            box-shadow:0 0 16px 4px rgba(255,255,255,.8);top:12%;display:none}
+  .viewfinder.scanning .scanline{display:block;animation:scan 1.5s ease-in-out infinite alternate}
+  @keyframes scan{from{top:12%}to{top:86%}}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+  .reveal{display:none;text-align:center;margin-top:8px}
+  .reveal.show{display:block;animation:pop .6s ease}
+  .reveal .newtag{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+
+  /* Sammlung */
+  .fam{margin-bottom:26px}
+  .fam-head{display:flex;justify-content:space-between;align-items:baseline}
+  .fam-head h3{font-size:19px}
+  .fam-head small{color:var(--muted)}
+  .fam-bar{height:7px;background:var(--sage-l);border-radius:99px;margin:8px 0 14px;overflow:hidden}
+  .fam-bar i{display:block;height:100%;background:var(--sage);border-radius:99px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid .minicard{width:auto}
+  .grid .minicard svg{width:46px;height:56px}
+  .locked{opacity:.55;filter:grayscale(1)}
+  .locked .n{color:var(--muted)}
+
+  /* Fortschritt */
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .badge{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 8px;text-align:center}
+  .badge .medal{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:26px;
+                background:linear-gradient(145deg,#F7E7BE,#EBCB7E);box-shadow:inset 0 0 0 3px #FFF6DE,0 6px 14px rgba(217,169,74,.35)}
+  .badge.locked .medal{background:#EAE4D4;box-shadow:none;filter:grayscale(1);opacity:.6}
+  .badge b{font-size:13px;display:block;line-height:1.25}
+  .badge small{color:var(--muted);font-size:11px}
+  .numrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}
+  .num{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-align:center}
+  .num b{font-family:Georgia,serif;font-size:25px;color:var(--sage-d);display:block}
+  .num small{color:var(--muted);font-size:11.5px}
+
+  /* Navigation */
+  nav{position:fixed;left:50%;transform:translateX(-50%);width:min(398px,calc(100vw - 32px));bottom:calc(14px + env(safe-area-inset-bottom));
+      background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+      display:flex;padding:8px;z-index:5}
+  nav button{flex:1;background:none;border:none;padding:8px 0 6px;font-size:11px;font-weight:700;color:var(--muted);
+             cursor:pointer;border-radius:18px}
+  nav button .ic{display:block;font-size:21px;margin-bottom:2px}
+  nav button.on{color:var(--sage-d);background:var(--sage-l)}
+  nav button.scan{flex:none;width:62px;height:62px;margin:-26px 4px 0;border-radius:50%;background:var(--sage-d);
+                  color:#fff;font-size:26px;box-shadow:0 12px 24px rgba(85,120,90,.45);border:4px solid var(--bg)}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+         padding:13px 20px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;
+         transition:.35s;z-index:9;white-space:nowrap;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- GARTEN -->
+  <section class="screen" id="s-garten">
+    <div class="kicker">Mein Garten</div>
+    <h1 class="title">Guten Morgen,<br>Constantin 🌿</h1>
+    <p class="sub">Deine Pflanzen stehen in ihren Beeten — wie Bücher im Regal.</p>
+
+    <div class="levelcard">
+      <div class="ring"><b>7</b></div>
+      <div class="grow">
+        <div class="row"><b>Stufe 7 · Gärtner</b><span id="xptext">340 / 500 XP</span></div>
+        <div class="xpbar"><i id="xpfill"></i></div>
+        <div class="row" style="margin-top:6px"><span>Noch 160 XP bis „Botaniker“</span></div>
+      </div>
+      <div class="streak"><div class="flame">🔥</div><b>12</b><small>Tage Serie</small></div>
+    </div>
+
+    <div class="sect"><h2>Heute pflegen</h2><span id="taskcount">1 von 3 erledigt</span></div>
+    <div id="tasks"></div>
+
+    <div class="sect"><h2>Deine Beete</h2><span>14 Karten</span></div>
+    <div id="beds"></div>
+  </section>
+
+  <!-- KARTE DETAIL -->
+  <section class="screen" id="s-karte">
+    <button class="back" onclick="go('garten')">‹ Zurück in den Garten</button>
+    <div class="bigcard">
+      <div id="detail-art"></div>
+      <h2 id="detail-name">Lavendel</h2>
+      <div class="latin" id="detail-latin">Lavandula angustifolia</div>
+      <span class="pill" id="detail-rarity">Episch · Lippenblütler</span>
+      <div class="stats">
+        <div class="stat"><div class="ic">💧</div><b>1× / Woche</b><small>Gießen</small></div>
+        <div class="stat"><div class="ic">☀️</div><b>Vollsonne</b><small>Standort</small></div>
+        <div class="stat"><div class="ic">🌸</div><b>Juni–Aug.</b><small>Blüte</small></div>
+      </div>
+      <div class="care">🪴 <b>Pflege-Tipp:</b> Nach der Blüte um ein Drittel zurückschneiden — so bleibt der Lavendel kompakt und blüht nächstes Jahr noch voller.</div>
+    </div>
+    <button class="btn" onclick="toast('💧 Gegossen! +10 XP')">Heute gegossen ✓</button>
+    <button class="btn ghost" onclick="go('sammlung')">Familie ansehen: Lippenblütler 3 von 6</button>
+  </section>
+
+  <!-- SCANNEN -->
+  <section class="screen" id="s-scan">
+    <div class="kicker">Neue Pflanze</div>
+    <h1 class="title">Scannen</h1>
+    <p class="sub">Halte die Blüte in den Rahmen — wir erkennen die Art.</p>
+    <div class="viewfinder" id="vf">
+      <div class="plant" id="scan-plant"></div>
+      <div class="corner c1"></div><div class="corner c2"></div>
+      <div class="corner c3"></div><div class="corner c4"></div>
+      <div class="scanline"></div>
+    </div>
+    <div id="scan-ui">
+      <p class="hint">Tipp: Blüte und ein Blatt zeigen erhöht die Trefferquote.</p>
+      <button class="btn" id="scanbtn" onclick="doScan()">📷 Pflanze erkennen</button>
+    </div>
+    <div class="reveal" id="reveal">
+      <div class="newtag">✦ Neue Karte ✦</div>
+      <div class="bigcard" style="border-color:var(--legend);margin-top:12px">
+        <div id="reveal-art"></div>
+        <h2>Orchidee</h2>
+        <div class="latin">Phalaenopsis amabilis</div>
+        <span class="pill" style="background:#FAF0D7;color:#9A7414">Legendär · Orchideen</span>
+        <p class="sub" style="margin-top:12px">Nur 4 % der Gärtner haben diese Karte.<br><b style="color:var(--gold)">+120 XP</b> · Neues Beet „Orchideen“ freigeschaltet!</p>
+      </div>
+      <button class="btn" onclick="placeCard()">In meinen Garten stellen</button>
+    </div>
+  </section>
+
+  <!-- SAMMLUNG -->
+  <section class="screen" id="s-sammlung">
+    <div class="kicker">Sammelalbum</div>
+    <h1 class="title">Sammlung</h1>
+    <p class="sub">Sortiert nach Pflanzenfamilien — vervollständige jedes Beet.</p>
+    <div style="height:22px"></div>
+    <div id="fams"></div>
+  </section>
+
+  <!-- FORTSCHRITT -->
+  <section class="screen" id="s-fortschritt">
+    <div class="kicker">Fortschritt</div>
+    <h1 class="title">Deine Erfolge</h1>
+    <p class="sub">Stufe 7 · Gärtner — weiter so!</p>
+    <div class="levelcard">
+      <div class="ring"><b>7</b></div>
+      <div class="grow">
+        <div class="row"><b>340 / 500 XP</b><span>68 %</span></div>
+        <div class="xpbar"><i></i></div>
+        <div class="row" style="margin-top:6px"><span>Nächste Stufe: Botaniker 🌱</span></div>
+      </div>
+      <div class="streak"><div class="flame">🔥</div><b>12</b><small>Tage Serie</small></div>
+    </div>
+    <div class="sect"><h2>Zahlen</h2></div>
+    <div class="numrow">
+      <div class="num"><b>14</b><small>Karten gesammelt</small></div>
+      <div class="num"><b>4</b><small>Familien begonnen</small></div>
+      <div class="num"><b>86</b><small>Pflege-Aufgaben</small></div>
+    </div>
+    <div class="sect"><h2>Abzeichen</h2><span>5 von 9</span></div>
+    <div class="badges" id="badges"></div>
+    <div class="sect"><h2>Nächstes Ziel</h2></div>
+    <div class="task" onclick="go('sammlung')">
+      <div class="box" style="border-color:var(--gold)">🎯</div>
+      <div class="t">Lippenblütler vervollständigen<br><small style="color:var(--muted)">Noch 3 Karten fehlen</small></div>
+      <div class="xp">+200 XP</div>
+    </div>
+  </section>
+
+  <nav>
+    <button data-nav="garten" class="on" onclick="go('garten')"><span class="ic">🌱</span>Garten</button>
+    <button data-nav="sammlung" onclick="go('sammlung')"><span class="ic">🗂️</span>Sammlung</button>
+    <button class="scan" onclick="go('scan')" aria-label="Scannen">📷</button>
+    <button data-nav="fortschritt" onclick="go('fortschritt')"><span class="ic">🏅</span>Erfolge</button>
+    <button onclick="toast('👤 Profil kommt im echten Build')"><span class="ic">👤</span>Profil</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* Gezeichnete Pflanzen als SVG — keine fremden Bilder */
+function flower(petal, center, leaf, kind){
+  let head="";
+  if(kind==="sun"){ for(let i=0;i<12;i++){const a=i*30;head+=`<ellipse cx="50" cy="26" rx="6" ry="17" fill="${petal}" transform="rotate(${a} 50 46)"/>`;}
+    head+=`<circle cx="50" cy="46" r="15" fill="${center}"/>`; }
+  else if(kind==="spike"){ for(let i=0;i<7;i++){const y=16+i*10,x=50+(i%2?7:-7);
+    head+=`<circle cx="${x}" cy="${y}" r="8.5" fill="${petal}"/><circle cx="50" cy="${y+4}" r="8" fill="${petal}" opacity=".8"/>`;} }
+  else if(kind==="bell"){ head=`<ellipse cx="50" cy="24" rx="10" ry="16" fill="${petal}"/>
+    <ellipse cx="28" cy="38" rx="15" ry="10" fill="${petal}" transform="rotate(-32 28 38)"/>
+    <ellipse cx="72" cy="38" rx="15" ry="10" fill="${petal}" transform="rotate(32 72 38)"/>
+    <ellipse cx="36" cy="58" rx="12" ry="8" fill="${petal}" opacity=".8" transform="rotate(28 36 58)"/>
+    <ellipse cx="64" cy="58" rx="12" ry="8" fill="${petal}" opacity=".8" transform="rotate(-28 64 58)"/>
+    <circle cx="50" cy="46" r="8" fill="${center}"/><circle cx="50" cy="46" r="3.4" fill="#fff"/>`; }
+  else { for(let i=0;i<6;i++){const a=i*60;head+=`<ellipse cx="50" cy="30" rx="11" ry="19" fill="${petal}" transform="rotate(${a} 50 48)"/>`;}
+    head+=`<circle cx="50" cy="48" r="9" fill="${center}"/>`; }
+  return `<svg viewBox="0 0 100 125"><path d="M50 62 C48 84 52 102 50 122" stroke="#5E8560" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M50 96 q-26 -4 -30 -24 q24 0 30 24Z" fill="${leaf}"/>
+    <path d="M50 106 q26 -4 30 -24 q-24 0 -30 24Z" fill="${leaf}" opacity=".75"/>${head}</svg>`;
+}
+const P = {
+  rose:      {n:"Rose",        l:"Rosa canina",            f:"Rosengewächse", r:"selten",    a:flower("#E58AA5","#C9557C","#7FA37A")},
+  apfel:     {n:"Apfelblüte",  l:"Malus domestica",        f:"Rosengewächse", r:"gewoehnlich",a:flower("#F6D9E2","#E9B949","#8FB27E")},
+  erdbeere:  {n:"Erdbeere",    l:"Fragaria vesca",         f:"Rosengewächse", r:"gewoehnlich",a:flower("#FFFFFF","#E9B949","#6E9A6B")},
+  sonne:     {n:"Sonnenblume", l:"Helianthus annuus",      f:"Korbblütler",   r:"selten",    a:flower("#F2C14E","#8A5A33","#7FA37A","sun")},
+  gaense:    {n:"Gänseblümchen",l:"Bellis perennis",       f:"Korbblütler",   r:"gewoehnlich",a:flower("#FFFFFF","#F2C14E","#8FB27E","sun")},
+  loewen:    {n:"Löwenzahn",   l:"Taraxacum officinale",   f:"Korbblütler",   r:"gewoehnlich",a:flower("#F6D743","#E0A81E","#6E9A6B","sun")},
+  lavendel:  {n:"Lavendel",    l:"Lavandula angustifolia", f:"Lippenblütler", r:"episch",    a:flower("#9B7EC4","#7A5FA8","#9DB08F","spike")},
+  salbei:    {n:"Salbei",      l:"Salvia officinalis",     f:"Lippenblütler", r:"selten",    a:flower("#8FA8C9","#5F7FA8","#A9BBA0","spike")},
+  minze:     {n:"Minze",       l:"Mentha spicata",         f:"Lippenblütler", r:"gewoehnlich",a:flower("#C9A8D9","#9B7EC4","#5E9A6B","spike")},
+  orchidee:  {n:"Orchidee",    l:"Phalaenopsis amabilis",  f:"Orchideen",     r:"legendaer", a:flower("#E8A8C9","#B85C8E","#6E9A6B","bell")},
+};
+const RAR = {gewoehnlich:"Gewöhnlich", selten:"Selten", episch:"Episch", legendaer:"Legendär"};
+const BEDS = [
+  {f:"Rosengewächse", cards:["rose","apfel","erdbeere"], slots:1, note:"3 von 8 gesammelt"},
+  {f:"Korbblütler",   cards:["sonne","gaense","loewen"], slots:1, note:"3 von 10 gesammelt"},
+  {f:"Lippenblütler", cards:["lavendel","salbei","minze"],slots:1, note:"3 von 6 gesammelt"},
+];
+let orchidPlaced=false;
+
+function minicard(id, extra=""){
+  const p=P[id];
+  return `<div class="minicard ${p.r} ${extra}" onclick="openCard('${id}')">
+    ${p.a}<div class="n">${p.n}</div><div class="r">${RAR[p.r]}</div></div>`;
+}
+function renderBeds(){
+  const beds=[...BEDS];
+  if(orchidPlaced) beds.push({f:"Orchideen",cards:["orchidee"],slots:2,note:"1 von 5 gesammelt · neu!"});
+  document.getElementById("beds").innerHTML = beds.map(b=>`
+    <div class="bed">
+      <div class="bed-head"><h3>${b.f}</h3><small>${b.note}</small></div>
+      <div class="shelf">${b.cards.map(id=>minicard(id, id==="orchidee"?"new":"")).join("")}
+        ${'<div class="slot" onclick="go(\'scan\')">+</div>'.repeat(b.slots)}</div>
+      <div class="plank"></div>
+    </div>`).join("");
+}
+const TASKS=[
+  {t:"Lavendel gießen", xp:"+10 XP", done:true},
+  {t:"Sonnenblume drehen (Licht)", xp:"+10 XP", done:false},
+  {t:"Eine neue Pflanze scannen", xp:"+50 XP", done:false},
+];
+function renderTasks(){
+  document.getElementById("tasks").innerHTML=TASKS.map((t,i)=>`
+    <div class="task ${t.done?"done":""}" onclick="toggleTask(${i})">
+      <div class="box">${t.done?"✓":""}</div><div class="t">${t.t}</div><div class="xp">${t.xp}</div>
+    </div>`).join("");
+  const d=TASKS.filter(t=>t.done).length;
+  document.getElementById("taskcount").textContent=`${d} von ${TASKS.length} erledigt`;
+}
+let xp=340;
+function toggleTask(i){
+  TASKS[i].done=!TASKS[i].done;
+  xp+=TASKS[i].done?10:-10;
+  document.getElementById("xptext").textContent=`${xp} / 500 XP`;
+  document.getElementById("xpfill").style.width=(xp/5)+"%";
+  renderTasks();
+  if(TASKS[i].done) toast("✅ Aufgabe erledigt · +10 XP");
+}
+const FAMS=[
+  {f:"Rosengewächse", have:["rose","apfel","erdbeere"], total:8},
+  {f:"Korbblütler",   have:["sonne","gaense","loewen"], total:10},
+  {f:"Lippenblütler", have:["lavendel","salbei","minze"], total:6},
+  {f:"Orchideen",     have:[], total:5},
+];
+function renderFams(){
+  document.getElementById("fams").innerHTML=FAMS.map(f=>{
+    const have = f.f==="Orchideen" && orchidPlaced ? ["orchidee"] : f.have;
+    const locked = Math.min(4-have.length, f.total-have.length);
+    return `<div class="fam">
+      <div class="fam-head"><h3>${f.f}</h3><small>${have.length} von ${f.total}</small></div>
+      <div class="fam-bar"><i style="width:${have.length/f.total*100}%"></i></div>
+      <div class="grid">${have.map(id=>minicard(id)).join("")}
+        ${Array.from({length:locked},()=>`<div class="minicard locked">${flower("#CFC8B4","#B8B09A","#CFC8B4")}
+          <div class="n">???</div><div class="r">Noch finden</div></div>`).join("")}
+      </div></div>`;
+  }).join("");
+}
+const BADGES=[
+  ["🌱","Erster Spross","1. Pflanze gescannt",true],
+  ["🌹","Rosenfreund","3 Rosengewächse",true],
+  ["🔥","12 Tage Serie","Täglich gepflegt",true],
+  ["💧","Gieß-Meister","50× gegossen",true],
+  ["🦋","Schmetterlings-Garten","5 Blütenarten",true],
+  ["👑","Orchideen-Jäger","Legendäre Karte",false],
+  ["📚","Familien-Profi","1 Familie komplett",false],
+  ["🌳","Baumflüsterer","5 Bäume bestimmt",false],
+  ["🏆","Botaniker","Stufe 8 erreichen",false],
+];
+function renderBadges(){
+  document.getElementById("badges").innerHTML=BADGES.map(b=>`
+    <div class="badge ${b[3]?"":"locked"}"><div class="medal">${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`).join("");
+}
+function openCard(id){
+  const p=P[id];
+  document.getElementById("detail-art").innerHTML=p.a;
+  document.getElementById("detail-name").textContent=p.n;
+  document.getElementById("detail-latin").textContent=p.l;
+  document.getElementById("detail-rarity").textContent=`${RAR[p.r]} · ${p.f}`;
+  go("karte");
+}
+function doScan(){
+  const vf=document.getElementById("vf"), btn=document.getElementById("scanbtn");
+  vf.classList.add("scanning"); btn.textContent="🔍 Erkenne Pflanze …"; btn.disabled=true;
+  setTimeout(()=>{
+    vf.classList.remove("scanning");
+    document.getElementById("scan-ui").style.display="none";
+    document.getElementById("reveal").classList.add("show");
+    toast("✦ Legendäre Karte gefunden! +120 XP");
+  },1900);
+}
+function placeCard(){
+  orchidPlaced=true; renderBeds(); renderFams(); go("garten");
+  toast("🌸 Orchidee steht jetzt in deinem Garten");
+}
+function go(name){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s-"+name).classList.add("active");
+  document.querySelectorAll("nav button[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===name));
+  location.hash=name;
+  window.scrollTo(0,0);
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+document.getElementById("scan-plant").innerHTML=P.orchidee.a;
+document.getElementById("reveal-art").innerHTML=P.orchidee.a;
+renderBeds(); renderTasks(); renderFams(); renderBadges();
+const start=(location.hash||"#garten").slice(1);
+go(["garten","karte","scan","sammlung","fortschritt"].includes(start)?start:"garten");
+if(start==="karte") openCard("lavendel");
+if(start==="scan" && location.search.includes("reveal")){
+  document.getElementById("scan-ui").style.display="none";
+  document.getElementById("reveal").classList.add("show");
+}
+</script>
+</body>
+</html>
